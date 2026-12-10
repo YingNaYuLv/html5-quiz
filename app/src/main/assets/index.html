@@ -38,6 +38,18 @@
       --radius-lg: 18px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --q-font-size: 17px;
+      --opt-font-size: 15px;
+    }
+
+    [data-font="large"] {
+      --q-font-size: 19px;
+      --opt-font-size: 16.5px;
+    }
+
+    [data-font="xlarge"] {
+      --q-font-size: 21px;
+      --opt-font-size: 18px;
     }
 
     [data-theme="dark"] {
@@ -115,7 +127,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex: 1;
       min-width: 0;
+      overflow: hidden;
     }
 
     .brand-icon {
@@ -133,6 +147,12 @@
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
     }
 
+    .brand-text {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+
     .brand-text h1 {
       font-size: 17px;
       font-weight: 700;
@@ -148,6 +168,10 @@
       display: flex;
       align-items: center;
       gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-top: 2px;
     }
 
     .badge-sprint {
@@ -158,6 +182,15 @@
       color: var(--primary);
       font-weight: 600;
       font-size: 11px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .top-actions {
@@ -469,6 +502,8 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
+      white-space: nowrap;
       transition: all 0.15s;
     }
 
@@ -480,7 +515,7 @@
     }
 
     .question-stem {
-      font-size: 17px;
+      font-size: var(--q-font-size);
       font-weight: 600;
       color: var(--text-main);
       margin-bottom: 20px;
@@ -520,7 +555,7 @@
       display: flex;
       align-items: flex-start;
       gap: 12px;
-      font-size: 15px;
+      font-size: var(--opt-font-size);
       line-height: 1.55;
       transition: all 0.15s ease;
     }
@@ -820,19 +855,143 @@
       color: var(--text-main);
       border-radius: 10px;
       padding: 9px 4px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+
+    .dock-btn:disabled {
+      opacity: 0.42;
+      pointer-events: none;
     }
 
     .dock-btn.primary {
       background: var(--primary);
       border-color: var(--primary);
       color: #fff;
+    }
+
+    /* 搜索框与设置辅助样式 */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--primary);
+      background: var(--bg-card);
+    }
+
+    .search-icon {
+      font-size: 13px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-clear {
+      border: none;
+      background: var(--bg-code);
+      color: var(--text-secondary);
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .font-seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .font-opt {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .font-opt.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .backup-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 10px;
+      resize: vertical;
+      outline: none;
+    }
+
+    .backup-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    @keyframes cardSlideLeft {
+      from { opacity: 0.45; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes cardSlideRight {
+      from { opacity: 0.45; transform: translateX(-18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .quiz-card.slide-left {
+      animation: cardSlideLeft 0.18s ease-out;
+    }
+
+    .quiz-card.slide-right {
+      animation: cardSlideRight 0.18s ease-out;
     }
 
     /* ==========================================================================
@@ -991,8 +1150,46 @@
 
     /* 响应式适配 */
     @media (max-width: 720px) {
+      :root {
+        --q-font-size: 16px;
+        --opt-font-size: 14.5px;
+      }
       .topbar-inner {
-        padding: 10px 12px;
+        padding: 9px 12px;
+        gap: 8px;
+      }
+      .brand {
+        gap: 8px;
+      }
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 13px;
+      }
+      .brand-text h1 {
+        font-size: 15px;
+        line-height: 1.25;
+      }
+      .brand-sub {
+        font-size: 11px;
+        gap: 5px;
+      }
+      .badge-sprint {
+        padding: 1px 6px;
+        font-size: 10.5px;
+      }
+      .hide-mobile {
+        display: none;
+      }
+      .top-actions {
+        gap: 6px;
+      }
+      .icon-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border-radius: 9px;
       }
       .icon-btn span.btn-label {
         display: none;
@@ -1000,11 +1197,31 @@
       .container {
         padding: 12px;
       }
+      .panel {
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .filter-row {
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .chip {
+        padding: 5px 10px;
+        font-size: 12.5px;
+      }
+      .mode-bar {
+        gap: 8px;
+        padding-top: 10px;
+      }
+      .mode-group {
+        gap: 6px;
+      }
+      .seg-btn {
+        padding: 5px 10px;
+        font-size: 12.5px;
+      }
       .quiz-card {
         padding: 16px 14px;
-      }
-      .question-stem {
-        font-size: 16px;
       }
       .desktop-nav {
         display: none;
@@ -1024,8 +1241,8 @@
         <div class="brand-text">
           <h1>HTML5 &amp; CSS 期末刷题本</h1>
           <div class="brand-sub">
-            <span class="badge-sprint">12.14 考试冲刺</span>
-            <span>共 105 题 · 100% 离线版</span>
+            <span class="badge-sprint" id="sprintBadge">12.14 冲刺</span>
+            <span class="brand-meta">共 105 题<span class="hide-mobile"> · 100% 离线版</span></span>
           </div>
         </div>
       </div>
@@ -1067,9 +1284,17 @@
         <button class="toggle-panel-btn" id="btnTogglePanel">收起面板 ▲</button>
       </div>
       <div class="controls-body" id="controlsBody">
+        <!-- 关键词快速搜题 -->
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索题干、选项或关键词（如 canvas、flex）..." autocomplete="off" />
+          <button type="button" id="btnClearSearch" class="search-clear" style="display:none;" aria-label="清除搜索">&times;</button>
+        </div>
+
         <!-- 题型筛选 -->
         <div class="filter-row" id="filterRow">
           <button class="chip active" data-filter="all">全部 <span class="count" id="cntAll">105</span></button>
+          <button class="chip" data-filter="todo">未做 <span class="count" id="cntTodo">105</span></button>
           <button class="chip" data-filter="choice">选择题 <span class="count" id="cntChoice">65</span></button>
           <button class="chip" data-filter="blank">填空题 <span class="count" id="cntBlank">30</span></button>
           <button class="chip" data-filter="short">简答题 <span class="count" id="cntShort">10</span></button>
@@ -1098,7 +1323,9 @@
           <div class="stats-meta">
             <span>当前列表：<strong id="statListPos">0 / 0</strong></span>
             <span>累计已刷：<strong id="statDone">0 / 105</strong></span>
-            <span>总正确率：<strong id="statAcc">0%</strong></span>
+            <span>正确率：<strong id="statAcc">0%</strong></span>
+            <span>今日：<strong id="statToday">0</strong> 题</span>
+            <span>连对：<strong id="statStreak">0</strong> 🔥</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
@@ -1143,16 +1370,37 @@
   <div class="modal-backdrop" id="dataModal">
     <div class="modal">
       <div class="modal-header">
-        <h3>💾 本地进度与数据同步</h3>
+        <h3>⚙️ 设置与数据同步</h3>
         <button class="modal-close" data-close="dataModal">&times;</button>
       </div>
       <div class="modal-body">
-        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">
-          所有刷题记录、错题本和收藏夹均保存在当前浏览器的本地存储（localStorage）中。你可以导出 JSON 文件，在手机或电脑间同步进度。
+        <div style="font-size:13px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">题目字号调节</div>
+        <div class="font-seg" id="fontSeg">
+          <button type="button" class="font-opt active" data-font="normal">标准</button>
+          <button type="button" class="font-opt" data-font="large">偏大</button>
+          <button type="button" class="font-opt" data-font="xlarge">特大</button>
+        </div>
+
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+          刷题记录、错题本和收藏夹均保存在本地存储中。支持通过文本复制或文件导出进行备份同步（左右滑动题目卡片也可切题）。
         </p>
+
+        <div style="font-size:13px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">文本备份（手机端推荐）</div>
+        <div class="action-row" style="margin-bottom:10px;">
+          <button class="btn btn-primary" id="btnCopyJson">📋 复制进度文本</button>
+          <button class="btn btn-secondary" id="btnPasteToggle">📥 粘贴文本导入</button>
+        </div>
+        <div id="pasteImportBox" style="display:none;margin-bottom:14px;">
+          <textarea id="pasteJsonInput" class="backup-textarea" placeholder="在此粘贴之前复制的 JSON 进度文本..."></textarea>
+          <div class="action-row" style="margin-top:8px;">
+            <button class="btn btn-primary" id="btnPasteConfirm">确认导入</button>
+          </div>
+        </div>
+
+        <div style="font-size:13px;font-weight:700;color:var(--text-secondary);margin-bottom:8px;">JSON 文件导入/导出</div>
         <div class="action-row" style="margin-bottom:16px;">
-          <button class="btn btn-primary" id="btnExport">⬇️ 导出进度 JSON</button>
-          <button class="btn btn-secondary" id="btnImportTrigger">⬆️ 导入进度 JSON</button>
+          <button class="btn btn-secondary" id="btnExport">⬇️ 导出 JSON 文件</button>
+          <button class="btn btn-secondary" id="btnImportTrigger">⬆️ 选择 JSON 文件</button>
           <input type="file" id="importFile" accept=".json" style="display:none;" />
         </div>
         <div style="border-top:1px solid var(--border);padding-top:14px;">
@@ -1439,14 +1687,23 @@
       wrongIds: [],
       starIds: [],
       theme: "light",
-      autoNext: false
+      autoNext: false,
+      fontSize: "normal",
+      lastFilter: "all",
+      lastQId: null,
+      todayDate: "",
+      todayCount: 0,
+      streak: 0,
+      bestStreak: 0
     };
 
     let store = loadStore();
     let ui = {
-      filter: "all",     // all | choice | blank | short | wrong | star
+      filter: "all",     // all | todo | choice | blank | short | wrong | star
       mode: "practice",  // practice | study | exam
       randomOrder: false,
+      searchQuery: "",
+      slideDir: "",
       list: [],          // 当前题目对象列表
       idx: 0,            // 当前索引
       // 模拟考试临时状态
@@ -1499,6 +1756,50 @@
       renderCurrentQuestion();
     }
 
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function ensureTodayCount() {
+      const today = getTodayKey();
+      if (store.todayDate !== today) {
+        store.todayDate = today;
+        store.todayCount = 0;
+      }
+    }
+
+    function recordAttemptStats(isCorrect) {
+      ensureTodayCount();
+      store.todayCount = (store.todayCount || 0) + 1;
+      store.streak = isCorrect ? (store.streak || 0) + 1 : 0;
+      if (store.streak > (store.bestStreak || 0)) {
+        store.bestStreak = store.streak;
+      }
+      if (isCorrect && (store.streak === 5 || store.streak === 10 || store.streak === 20)) {
+        showToast(`🔥 已连对 ${store.streak} 题，状态火热！`);
+      }
+    }
+
+    function updateSprintBadge() {
+      const el = document.getElementById("sprintBadge");
+      if (!el) return;
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const examDay = new Date(now.getFullYear(), 11, 14);
+      const diffDays = Math.round((examDay - todayStart) / 86400000);
+      if (diffDays > 0 && diffDays <= 30) {
+        el.textContent = `12.14 冲刺·剩${diffDays}天`;
+      } else if (diffDays === 0) {
+        el.textContent = "12.14 考试加油";
+      } else {
+        el.textContent = "12.14 冲刺";
+      }
+    }
+
     /* ==========================================================================
        五、列表构建与筛选
        ========================================================================== */
@@ -1518,11 +1819,23 @@
         ui.list = ui.examIds.map((id) => QUESTIONS.find((q) => q.id === id)).filter(Boolean);
       } else {
         let base = QUESTIONS.slice();
-        if (ui.filter === "choice") base = base.filter((q) => q.type === "choice");
+        if (ui.filter === "todo") base = base.filter((q) => !store.records[q.id]);
+        else if (ui.filter === "choice") base = base.filter((q) => q.type === "choice");
         else if (ui.filter === "blank") base = base.filter((q) => q.type === "blank");
         else if (ui.filter === "short") base = base.filter((q) => q.type === "short");
         else if (ui.filter === "wrong") base = base.filter((q) => store.wrongIds.includes(q.id));
         else if (ui.filter === "star") base = base.filter((q) => store.starIds.includes(q.id));
+
+        const kw = (ui.searchQuery || "").trim().toLowerCase();
+        if (kw) {
+          base = base.filter((q) => {
+            if (String(q.num) === kw || q.q.toLowerCase().includes(kw)) return true;
+            if (Array.isArray(q.opts) && q.opts.some((o) => o.toLowerCase().includes(kw))) return true;
+            if (Array.isArray(q.ans) && q.ans.some((a) => String(a).toLowerCase().includes(kw))) return true;
+            if (typeof q.ans === "string" && q.ans.toLowerCase().includes(kw)) return true;
+            return false;
+          });
+        }
 
         if (ui.randomOrder) base = shuffleArray(base);
         ui.list = base;
@@ -1540,20 +1853,25 @@
     }
 
     function updateCounts() {
+      const doneIds = Object.keys(store.records);
+      ensureTodayCount();
+
       document.getElementById("cntAll").textContent = QUESTIONS.length;
+      document.getElementById("cntTodo").textContent = QUESTIONS.filter((q) => !store.records[q.id]).length;
       document.getElementById("cntChoice").textContent = QUESTIONS.filter((q) => q.type === "choice").length;
       document.getElementById("cntBlank").textContent = QUESTIONS.filter((q) => q.type === "blank").length;
       document.getElementById("cntShort").textContent = QUESTIONS.filter((q) => q.type === "short").length;
       document.getElementById("cntWrong").textContent = store.wrongIds.length;
       document.getElementById("cntStar").textContent = store.starIds.length;
 
-      const doneIds = Object.keys(store.records);
       const correctCount = doneIds.filter((id) => store.records[id].status === "correct").length;
       const acc = doneIds.length ? Math.round((correctCount / doneIds.length) * 100) : 0;
 
       document.getElementById("statListPos").textContent = ui.list.length ? `${ui.idx + 1} / ${ui.list.length}` : "0 / 0";
       document.getElementById("statDone").textContent = `${doneIds.length} / ${QUESTIONS.length}`;
       document.getElementById("statAcc").textContent = `${acc}%`;
+      document.getElementById("statToday").textContent = store.todayCount || 0;
+      document.getElementById("statStreak").textContent = store.streak || 0;
 
       const pct = ui.list.length ? Math.round(((ui.idx + 1) / ui.list.length) * 100) : 0;
       document.getElementById("progressFill").style.width = `${pct}%`;
@@ -1571,8 +1889,17 @@
       const card = document.getElementById("quizCard");
       updateCounts();
 
+      const mobPrev = document.getElementById("mobPrev");
+      const mobNext = document.getElementById("mobNext");
+
       if (!ui.list.length) {
-        const emptyMsg = ui.filter === "wrong"
+        mobPrev.disabled = true;
+        mobNext.disabled = true;
+        const emptyMsg = ui.searchQuery.trim()
+          ? `未找到包含「${ui.searchQuery.trim()}」的题目`
+          : ui.filter === "todo"
+          ? "太棒了！当前已刷完所有未做题目！"
+          : ui.filter === "wrong"
           ? "太棒了！错题本目前是空的，继续保持！"
           : ui.filter === "star"
           ? "收藏夹还是空的，点击题目右上角「☆ 收藏」即可添加重点题。"
@@ -1581,12 +1908,27 @@
           <div class="empty-state">
             <div class="emoji">🎉</div>
             <div style="font-size:15px;font-weight:600;margin-bottom:8px;">${escapeHtml(emptyMsg)}</div>
-            <button class="btn btn-primary" onclick="switchFilter('all')">返回全部题库</button>
+            <button class="btn btn-primary" onclick="${ui.searchQuery.trim() ? "clearSearchFilter()" : "switchFilter('all')"}">${ui.searchQuery.trim() ? "清空搜索条件" : "返回全部题库"}</button>
           </div>`;
         return;
       }
 
       const q = ui.list[ui.idx];
+      if (ui.mode !== "exam" && (store.lastFilter !== ui.filter || store.lastQId !== q.id)) {
+        store.lastFilter = ui.filter;
+        store.lastQId = q.id;
+        saveStore();
+      }
+
+      mobPrev.disabled = ui.idx <= 0;
+      mobNext.disabled = ui.idx >= ui.list.length - 1;
+
+      if (ui.slideDir) {
+        card.classList.remove("slide-left", "slide-right");
+        void card.offsetWidth;
+        card.classList.add(ui.slideDir === "left" ? "slide-left" : "slide-right");
+        ui.slideDir = "";
+      }
       const isStar = store.starIds.includes(q.id);
       const typeLabel = q.type === "choice" ? "选择题" : q.type === "blank" ? `填空题（${q.ans.length}空）` : "简答题";
       const rec = store.records[q.id];
@@ -1718,6 +2060,7 @@
       const ok = optIndex === q.ans;
       store.records[q.id] = { status: ok ? "correct" : "wrong", userAns: optIndex };
       if (!ok) addWrong(q.id);
+      recordAttemptStats(ok);
       saveStore();
       renderCurrentQuestion();
 
@@ -1829,6 +2172,7 @@
         const allOk = q.ans.every((std, i) => checkSingleBlank(vals[i], std, q.alts ? q.alts[i] : null));
         store.records[q.id] = { status: allOk ? "correct" : "wrong", userAns: vals };
         if (!allOk) addWrong(q.id);
+        recordAttemptStats(allOk);
         saveStore();
         renderCurrentQuestion();
         if (allOk && store.autoNext && ui.idx < ui.list.length - 1) {
@@ -1932,6 +2276,7 @@
         btnMaster.onclick = () => {
           store.records[q.id] = { status: "correct", userAns: textarea ? textarea.value : "" };
           removeWrong(q.id);
+          recordAttemptStats(true);
           saveStore();
           showToast("已标记为掌握 ✅");
           if (store.autoNext && ui.idx < ui.list.length - 1) goStep(1);
@@ -1944,6 +2289,7 @@
         btnBlur.onclick = () => {
           store.records[q.id] = { status: "wrong", userAns: textarea ? textarea.value : "" };
           addWrong(q.id);
+          recordAttemptStats(false);
           saveStore();
           showToast("已加入错题本，考前重点复习");
           renderCurrentQuestion();
@@ -2057,15 +2403,27 @@
       const next = ui.idx + delta;
       if (next >= 0 && next < ui.list.length) {
         ui.idx = next;
+        ui.slideDir = delta > 0 ? "left" : "right";
         renderCurrentQuestion();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+    }
+
+    function clearSearchFilter() {
+      ui.searchQuery = "";
+      const inp = document.getElementById("searchInput");
+      const clr = document.getElementById("btnClearSearch");
+      if (inp) inp.value = "";
+      if (clr) clr.style.display = "none";
+      ui.idx = 0;
+      rebuildList(false);
     }
 
     function switchFilter(f) {
       if (ui.mode === "exam") exitExam();
       ui.filter = f;
       ui.idx = 0;
+      store.lastFilter = f;
       document.querySelectorAll("#filterRow .chip").forEach((el) => {
         el.classList.toggle("active", el.dataset.filter === f);
       });
@@ -2107,8 +2465,75 @@
       store.theme = theme;
       document.documentElement.setAttribute("data-theme", theme);
       document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+      if (window.AndroidBridge && typeof window.AndroidBridge.setDarkMode === "function") {
+        window.AndroidBridge.setDarkMode(theme === "dark");
+      }
       saveStore();
     }
+
+    function applyFontSize(size) {
+      const valid = ["normal", "large", "xlarge"].includes(size) ? size : "normal";
+      store.fontSize = valid;
+      if (valid === "normal") document.documentElement.removeAttribute("data-font");
+      else document.documentElement.setAttribute("data-font", valid);
+      document.querySelectorAll("#fontSeg .font-opt").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.font === valid);
+      });
+      saveStore();
+    }
+
+    async function copyTextRobust(text) {
+      if (window.AndroidBridge && typeof window.AndroidBridge.copyText === "function") {
+        try {
+          if (window.AndroidBridge.copyText(text)) return true;
+        } catch (e) {}
+      }
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function importProgressFromString(rawText) {
+      try {
+        const data = JSON.parse(rawText);
+        if (!data || typeof data.records !== "object") throw new Error("格式无效");
+        store = Object.assign(JSON.parse(JSON.stringify(defaultState)), data);
+        saveStore();
+        applyTheme(store.theme);
+        applyFontSize(store.fontSize);
+        rebuildList(false);
+        closeModal("dataModal");
+        showToast("进度导入成功！");
+        return true;
+      } catch (err) {
+        showToast("导入失败：JSON 格式不正确");
+        return false;
+      }
+    }
+
+    window.__handleAndroidBack = function () {
+      const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+      if (openModals.length) {
+        openModals[openModals.length - 1].classList.remove("open");
+        return true;
+      }
+      return false;
+    };
 
     function openModal(id) {
       document.getElementById(id).classList.add("open");
@@ -2143,6 +2568,8 @@
        ========================================================================== */
     function init() {
       applyTheme(store.theme);
+      applyFontSize(store.fontSize);
+      updateSprintBadge();
       document.getElementById("chkAutoNext").checked = !!store.autoNext;
 
       // 顶部按钮
@@ -2161,6 +2588,22 @@
         const collapsed = body.classList.toggle("collapsed");
         e.target.textContent = collapsed ? "展开面板 ▼" : "收起面板 ▲";
       };
+
+      // 关键词搜索
+      const searchInput = document.getElementById("searchInput");
+      const btnClearSearch = document.getElementById("btnClearSearch");
+      searchInput.oninput = () => {
+        ui.searchQuery = searchInput.value;
+        btnClearSearch.style.display = ui.searchQuery ? "inline-flex" : "none";
+        ui.idx = 0;
+        rebuildList(false);
+      };
+      btnClearSearch.onclick = clearSearchFilter;
+
+      // 字号调节
+      document.querySelectorAll("#fontSeg .font-opt").forEach((btn) => {
+        btn.onclick = () => applyFontSize(btn.dataset.font);
+      });
 
       // 题型筛选
       document.querySelectorAll("#filterRow .chip").forEach((chip) => {
@@ -2216,8 +2659,40 @@
       };
 
       // 数据导出 / 导入 / 清空
-      document.getElementById("btnExport").onclick = () => {
-        const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+      document.getElementById("btnCopyJson").onclick = async () => {
+        const ok = await copyTextRobust(JSON.stringify(store));
+        showToast(ok ? "进度文本已复制，请粘贴到备忘录保存" : "复制失败，请使用文件导出");
+      };
+
+      document.getElementById("btnPasteToggle").onclick = () => {
+        const box = document.getElementById("pasteImportBox");
+        const isHidden = box.style.display === "none";
+        box.style.display = isHidden ? "block" : "none";
+        if (isHidden) document.getElementById("pasteJsonInput").focus();
+      };
+
+      document.getElementById("btnPasteConfirm").onclick = () => {
+        const val = document.getElementById("pasteJsonInput").value.trim();
+        if (!val) {
+          showToast("请先粘贴 JSON 进度文本");
+          return;
+        }
+        if (importProgressFromString(val)) {
+          document.getElementById("pasteJsonInput").value = "";
+          document.getElementById("pasteImportBox").style.display = "none";
+        }
+      };
+
+      document.getElementById("btnExport").onclick = async () => {
+        const jsonText = JSON.stringify(store, null, 2);
+        if (window.AndroidBridge && typeof window.AndroidBridge.copyText === "function") {
+          const copied = await copyTextRobust(jsonText);
+          if (copied) {
+            showToast("进度 JSON 已复制到剪贴板，可粘贴保存");
+            return;
+          }
+        }
+        const blob = new Blob([jsonText], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -2235,20 +2710,7 @@
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const data = JSON.parse(reader.result);
-            if (!data || typeof data.records !== "object") throw new Error("格式无效");
-            store = Object.assign(JSON.parse(JSON.stringify(defaultState)), data);
-            saveStore();
-            applyTheme(store.theme);
-            rebuildList(false);
-            closeModal("dataModal");
-            showToast("进度导入成功！");
-          } catch (err) {
-            showToast("导入失败：JSON 文件格式不正确");
-          }
-        };
+        reader.onload = () => importProgressFromString(reader.result);
         reader.readAsText(file);
         e.target.value = "";
       };
@@ -2256,12 +2718,43 @@
       document.getElementById("btnResetAsk").onclick = () => {
         closeModal("dataModal");
         askConfirm("清空所有记录", "确定要清空全部刷题进度、错题本和收藏夹吗？此操作不可撤销。", () => {
-          store = Object.assign(JSON.parse(JSON.stringify(defaultState)), { theme: store.theme });
+          store = Object.assign(JSON.parse(JSON.stringify(defaultState)), {
+            theme: store.theme,
+            fontSize: store.fontSize
+          });
           saveStore();
           rebuildList(false);
           showToast("已清空所有记录");
         });
       };
+
+      // 题目卡片左右滑动切题（手机端手势增强）
+      const quizCardEl = document.getElementById("quizCard");
+      let touchStartX = 0;
+      let touchStartY = 0;
+      quizCardEl.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const tag = e.target && e.target.tagName ? e.target.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA") {
+          touchStartX = 0;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      quizCardEl.addEventListener("touchend", (e) => {
+        if (!touchStartX || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        touchStartX = 0;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          const prevIdx = ui.idx;
+          goStep(dx < 0 ? 1 : -1);
+          if (ui.idx !== prevIdx && navigator.vibrate) {
+            try { navigator.vibrate(10); } catch (err) {}
+          }
+        }
+      }, { passive: true });
 
       // 弹窗关闭委托
       document.addEventListener("click", (e) => {
@@ -2287,7 +2780,20 @@
         }
       });
 
+      // 恢复上次刷题列表与位置（断点续刷）
+      const validFilters = ["all", "todo", "choice", "blank", "short", "wrong", "star"];
+      ui.filter = validFilters.includes(store.lastFilter) ? store.lastFilter : "all";
+      document.querySelectorAll("#filterRow .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.filter === ui.filter);
+      });
       rebuildList(false);
+      if (store.lastQId) {
+        const resumeIdx = ui.list.findIndex((q) => q.id === store.lastQId);
+        if (resumeIdx > 0) {
+          ui.idx = resumeIdx;
+          renderCurrentQuestion();
+        }
+      }
     }
 
     init();
