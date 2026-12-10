@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HTML5 &amp; CSS 期末刷题本 · 12.14 考试冲刺</title>
+  <style>
+    /* ==========================================================================
+       设计系统与主题变量（浅色/深色护眼模式）
+       ========================================================================== */
+    :root {
+      --bg-page: #f3f6fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-hover: #eff6ff;
+      --bg-code: #eef2f7;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --text-code: #0f4c81;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #162032;
+      --bg-hover: #25344d;
+      --bg-code: #0f172a;
+      --text-main: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --text-code: #7dd3fc;
+      --border: #334155;
+      --border-strong: #475569;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.15);
+      --success-border: rgba(34, 197, 94, 0.45);
+      --danger: #f87171;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --warning: #fbbf24;
+      --warning-bg: rgba(251, 191, 36, 0.16);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       顶部导航栏
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-sprint {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 11px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--bg-hover);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       主容器与控制台
+       ========================================================================== */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toggle-panel-btn {
+      font-size: 12px;
+      color: var(--primary);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .toggle-panel-btn:hover {
+      background: var(--primary-soft);
+    }
+
+    .controls-body.collapsed {
+      display: none;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .chip .count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .chip.active .count {
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+
+    .mode-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .mode-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .seg-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .seg-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch-label input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* 进度统计条 */
+    .stats-bar {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stats-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stats-meta strong {
+      color: var(--text-main);
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-code);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* 模拟考试横幅 */
+    .exam-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .exam-banner.show {
+      display: flex;
+    }
+
+    .exam-timer {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       题目卡片区
+       ========================================================================== */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-type-badge {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .q-index {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .q-origin {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .star-btn.starred {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .question-stem {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.75;
+      word-break: break-word;
+    }
+
+    /* 代码胶囊样式 */
+    .code-pill {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--bg-code);
+      color: var(--text-code);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin: 0 2px;
+      word-break: break-all;
+      font-weight: 500;
+    }
+
+    /* 选择题选项 */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.55;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--bg-hover);
+    }
+
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-text {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* 填空题输入区 */
+    .blank-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .blank-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .blank-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      min-width: 54px;
+    }
+
+    .blank-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 15px;
+      outline: none;
+      transition: all 0.15s;
+    }
+
+    .blank-input:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .blank-input.is-correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .blank-input.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .blank-inline-tag {
+      display: inline-block;
+      padding: 0 8px;
+      margin: 0 3px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* 简答题输入与参考答案 */
+    .short-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      font-size: 15px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .short-textarea:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .kw-highlight {
+      background: var(--warning-bg);
+      color: var(--text-main);
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+      border-bottom: 2px solid var(--warning);
+    }
+
+    /* 按钮组与反馈框 */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-soft-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .feedback-box.err {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .feedback-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .feedback-content {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    /* 桌面端翻页栏 */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .shortcut-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 空状态 */
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+    }
+
+    .empty-state .emoji {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    /* ==========================================================================
+       手机端底部固定操作栏
+       ========================================================================== */
+    .mobile-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .dock-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .dock-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       模态弹窗（答题卡 / 数据管理 / 模拟考成绩单 / 确认框）
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+    }
+
+    .sheet-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 8px;
+    }
+
+    .sheet-cell {
+      position: relative;
+      height: 40px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-cell.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .sheet-cell.st-correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .sheet-cell.st-wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .sheet-cell.st-answered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sheet-cell.has-star::after {
+      content: "★";
+      position: absolute;
+      top: -4px;
+      right: -2px;
+      font-size: 10px;
+      color: var(--warning);
+    }
+
+    /* Toast 轻提示 */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 80;
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 10px 12px;
+      }
+      .icon-btn span.btn-label {
+        display: none;
+      }
+      .container {
+        padding: 12px;
+      }
+      .quiz-card {
+        padding: 16px 14px;
+      }
+      .question-stem {
+        font-size: 16px;
+      }
+      .desktop-nav {
+        display: none;
+      }
+      .mobile-dock {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 顶部导航 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div class="brand-text">
+          <h1>HTML5 &amp; CSS 期末刷题本</h1>
+          <div class="brand-sub">
+            <span class="badge-sprint">12.14 考试冲刺</span>
+            <span>共 105 题 · 100% 离线版</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnTheme" title="切换深色/浅色主题">
+          <span id="themeIcon">🌙</span>
+          <span class="btn-label">主题</span>
+        </button>
+        <button class="icon-btn" id="btnSheet" title="打开答题卡">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="btn-label">答题卡</span>
+        </button>
+        <button class="icon-btn" id="btnData" title="数据导出/导入/重置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span class="btn-label">数据</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 模拟考试状态横幅 -->
+    <div class="exam-banner" id="examBanner">
+      <div>
+        <div style="font-weight:700;font-size:15px;">⏱️ 模拟考试进行中（30单选 + 10填空 + 5简答）</div>
+        <div style="font-size:12px;opacity:0.9;" id="examProgressText">已作答 0 / 45 题</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="exam-timer" id="examTimer">00:00</div>
+        <button class="btn" style="background:#fff;color:#1d4ed8;padding:7px 14px;" id="btnSubmitExam">交卷出分</button>
+        <button class="btn" style="background:rgba(255,255,255,0.18);color:#fff;padding:7px 12px;" id="btnExitExam">退出</button>
+      </div>
+    </div>
+
+    <!-- 控制台面板 -->
+    <section class="panel" id="controlPanel">
+      <div class="panel-header">
+        <div class="panel-title">📚 刷题控制台</div>
+        <button class="toggle-panel-btn" id="btnTogglePanel">收起面板 ▲</button>
+      </div>
+      <div class="controls-body" id="controlsBody">
+        <!-- 题型筛选 -->
+        <div class="filter-row" id="filterRow">
+          <button class="chip active" data-filter="all">全部 <span class="count" id="cntAll">105</span></button>
+          <button class="chip" data-filter="choice">选择题 <span class="count" id="cntChoice">65</span></button>
+          <button class="chip" data-filter="blank">填空题 <span class="count" id="cntBlank">30</span></button>
+          <button class="chip" data-filter="short">简答题 <span class="count" id="cntShort">10</span></button>
+          <button class="chip" data-filter="wrong">错题本 <span class="count" id="cntWrong">0</span></button>
+          <button class="chip" data-filter="star">收藏夹 <span class="count" id="cntStar">0</span></button>
+        </div>
+
+        <!-- 模式与顺序 -->
+        <div class="mode-bar">
+          <div class="mode-group">
+            <button class="seg-btn active" data-mode="practice">✍️ 刷题模式</button>
+            <button class="seg-btn" data-mode="study">📖 背题模式</button>
+            <button class="seg-btn" data-mode="exam">📝 模拟考试</button>
+          </div>
+          <div class="mode-group">
+            <button class="seg-btn" id="btnOrder" title="切换顺序或随机乱序">🔀 顺序刷题</button>
+            <label class="switch-label">
+              <input type="checkbox" id="chkAutoNext" />
+              <span>答对自动下一题</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 进度条 -->
+        <div class="stats-bar">
+          <div class="stats-meta">
+            <span>当前列表：<strong id="statListPos">0 / 0</strong></span>
+            <span>累计已刷：<strong id="statDone">0 / 105</strong></span>
+            <span>总正确率：<strong id="statAcc">0%</strong></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 题目展示卡片 -->
+    <section class="quiz-card" id="quizCard"></section>
+  </main>
+
+  <!-- 手机端底部固定操作栏 -->
+  <nav class="mobile-dock">
+    <button class="dock-btn" id="mobPrev">← 上一题</button>
+    <button class="dock-btn" id="mobSheet">📋 答题卡</button>
+    <button class="dock-btn" id="mobStar">☆ 收藏</button>
+    <button class="dock-btn primary" id="mobNext">下一题 →</button>
+  </nav>
+
+  <!-- 答题卡弹窗 -->
+  <div class="modal-backdrop" id="sheetModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📋 答题卡（点击题号跳转）</h3>
+        <button class="modal-close" data-close="sheetModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="sheet-legend">
+          <span><i class="legend-dot" style="background:var(--bg-subtle);border:1px solid var(--border-strong);"></i>未做</span>
+          <span><i class="legend-dot" style="background:var(--success);"></i>已对/掌握</span>
+          <span><i class="legend-dot" style="background:var(--danger);"></i>已错/模糊</span>
+          <span><i class="legend-dot" style="background:var(--primary);"></i>模拟已填</span>
+          <span>★ 已收藏</span>
+        </div>
+        <div class="sheet-grid" id="sheetGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 数据管理弹窗 -->
+  <div class="modal-backdrop" id="dataModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>💾 本地进度与数据同步</h3>
+        <button class="modal-close" data-close="dataModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;">
+          所有刷题记录、错题本和收藏夹均保存在当前浏览器的本地存储（localStorage）中。你可以导出 JSON 文件，在手机或电脑间同步进度。
+        </p>
+        <div class="action-row" style="margin-bottom:16px;">
+          <button class="btn btn-primary" id="btnExport">⬇️ 导出进度 JSON</button>
+          <button class="btn btn-secondary" id="btnImportTrigger">⬆️ 导入进度 JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none;" />
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:14px;">
+          <div style="font-size:13px;font-weight:700;color:var(--danger);margin-bottom:8px;">危险操作</div>
+          <button class="btn btn-soft-danger" id="btnResetAsk">🗑️ 清空所有刷题记录与错题本</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用确认弹窗（替代 confirm） -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 id="confirmTitle">确认操作</h3>
+        <button class="modal-close" data-close="confirmModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMsg" style="font-size:14.5px;color:var(--text-secondary);margin-bottom:18px;"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-secondary" data-close="confirmModal">取消</button>
+          <button class="btn btn-danger" id="btnConfirmOk">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 模拟考成绩单弹窗 -->
+  <div class="modal-backdrop" id="examResultModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>🏆 模拟考试成绩单</h3>
+        <button class="modal-close" data-close="examResultModal">&times;</button>
+      </div>
+      <div class="modal-body" id="examResultBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       一、完整 105 道题库数据（65 选择 + 30 填空 + 10 简答）
+       ========================================================================== */
+    const QUESTIONS = [
+      // -------------------- 选择题（65 题） --------------------
+      { id: "c1", num: 1, type: "choice", q: "HTML5 文档的第一行应写（　）。", opts: ["<html>", "<!doctype html>", "<head>", '<meta charset="utf-8">'], ans: 1 },
+      { id: "c2", num: 2, type: "choice", q: "HTML 注释的正确写法是（　）。", opts: ["<!-- 注释内容 -->", "<// 注释内容 //>", "<# 注释内容 #>", "<comment>注释内容</comment>"], ans: 0 },
+      { id: "c3", num: 3, type: "choice", q: "一个 HTML 文档的根元素是（　）。", opts: ["<body>", "<head>", "<html>", "<div>"], ans: 2 },
+      { id: "c4", num: 4, type: "choice", q: "用于存放网页标题、字符编码、引用的样式表等页面元信息的元素是（　）。", opts: ["<body>", "<head>", "<title>", "<meta>"], ans: 1 },
+      { id: "c5", num: 5, type: "choice", q: "在 <head> 中设置文档字符编码为 UTF-8，正确的写法是（　）。", opts: ['<meta charset="utf-8" />', '<meta name="utf-8" />', '<link charset="utf-8" />', '<meta encoding="utf-8" />'], ans: 0 },
+      { id: "c6", num: 6, type: "choice", q: "定义浏览器标签页上显示的文字，应使用（　）元素。", opts: ["<title>", "<h1>", "<meta>", "<header>"], ans: 0 },
+      { id: "c7", num: 7, type: "choice", q: "引入外部 CSS 文件，应使用（　）。", opts: ['<link rel="stylesheet" href="style.css" />', '<a href="style.css"></a>', '<style src="style.css"></style>', '<script src="style.css"><\/script>'], ans: 0 },
+      { id: "c8", num: 8, type: "choice", q: "页面中真正显示给用户看的内容，必须写在（　）内。", opts: ["<head>", "<title>", "<body>", "<meta>"], ans: 2 },
+      { id: "c9", num: 9, type: "choice", q: "让页面在手机上按设备宽度显示、不出现整页缩小，通常需要（　）。", opts: ['<meta name="viewport" content="width=device-width, initial-scale=1" />', '<meta charset="viewport" />', '<link rel="viewport" />', "<title>viewport</title>"], ans: 0 },
+      { id: "c10", num: 10, type: "choice", q: "下列关于 HTML5 语法的说法，正确的是（　）。", opts: ["标签名必须严格区分大小写", "单标记（如 <br />）必须写成成对标签", "属性名必须全部大写", "标签不区分大小写，<DIV> 与 <div> 作用相同"], ans: 3 },
+      { id: "c11", num: 11, type: "choice", q: "网页中最常用于划分版面区块、充当容器的标签是（　）。", opts: ["span", "div", "p", "i"], ans: 1 },
+      { id: "c12", num: 12, type: "choice", q: "让链接在新窗口打开，应设置（　）。", opts: ['target="_self"', 'target="_blank"', 'href="_blank"', 'rel="_blank"'], ans: 1 },
+      { id: "c13", num: 13, type: "choice", q: "点击后跳到本页 id 为 top 的位置，正确的超链接是（　）。", opts: ['<a href="top">', '<a href="#top">', '<a src="#top">', '<a id="top">'], ans: 1 },
+      { id: "c14", num: 14, type: "choice", q: "创建超链接应使用（　）标签。", opts: ["<link>", "<a>", "<img>", "<href>"], ans: 1 },
+      { id: "c15", num: 15, type: "choice", q: "用于包裹一小段行内文字、便于单独设置样式的标签是（　）。", opts: ["div", "p", "span", "ul"], ans: 2 },
+      { id: "c16", num: 16, type: "choice", q: "在页面中插入图片应使用（　）标签。", opts: ["<img>", "<image>", "<pic>", "<background>"], ans: 0 },
+      { id: "c17", num: 17, type: "choice", q: "图片因路径错误无法显示时，向用户提示说明文字的是（　）属性。", opts: ["title", "alt", "src", "width"], ans: 1 },
+      { id: "c18", num: 18, type: "choice", q: "制作不带序号的栏目列表（如 QQ 首页的新闻分类），应使用（　）。", opts: ["<ul> 与 <li>", "<ol> 与 <li>", "<dl> 与 <dd>", "<div> 与 <p>"], ans: 0 },
+      { id: "c19", num: 19, type: "choice", q: "制作带 1、2、3 序号的热榜列表，应使用（　）。", opts: ["<ul>", "<ol>", "<span>", "<table>"], ans: 1 },
+      { id: "c20", num: 20, type: "choice", q: "列表项 li 必须写在（　）内部。", opts: ["div 或 span", "ul 或 ol", "p 或 a", "img 或 iframe"], ans: 1 },
+      { id: "c21", num: 21, type: "choice", q: "表示段落文本，应使用（　）标签。", opts: ["<p>", "<span>", "<div>", "<br>"], ans: 0 },
+      { id: "c22", num: 22, type: "choice", q: "定义表单区域、容纳表单控件的标签是（　）。", opts: ["<form>", "<input>", "<fieldset>", "<table>"], ans: 0 },
+      { id: "c23", num: 23, type: "choice", q: "单选题选项应使用（　），多选题选项应使用（　）。", opts: ["radio；checkbox", "checkbox；radio", "text；password", "submit；reset"], ans: 0 },
+      { id: "c24", num: 24, type: "choice", q: "指定表单数据提交给哪个服务器地址处理，应使用（　）属性。", opts: ["method", "action", "name", "target"], ans: 1 },
+      { id: "c25", num: 25, type: "choice", q: "form 的 method 属性不写时，默认的提交方式是（　）。", opts: ["get", "post", "put", "submit"], ans: 0 },
+      { id: "c26", num: 26, type: "choice", q: "制作 QQ 首页顶部搜索框的输入区，应使用（　）。", opts: ['<input type="text" />', '<input type="radio" />', "<textarea></textarea>", "<select></select>"], ans: 0 },
+      { id: "c27", num: 27, type: "choice", q: "在输入框中显示“搜一搜”这类灰色提示文字，应使用（　）属性。", opts: ["value", "placeholder", "title", "alt"], ans: 1 },
+      { id: "c28", num: 28, type: "choice", q: "表单中的提交按钮可以用（　）实现。", opts: ['<input type="submit" value="搜索" />', '<input type="reset" />', '<input type="text" />', '<input type="hidden" />'], ans: 0 },
+      { id: "c29", num: 29, type: "choice", q: "需要用户输入多行留言、评论，应使用（　）。", opts: ['<input type="text" />', "<textarea></textarea>", "<select></select>", "<span></span>"], ans: 1 },
+      { id: "c30", num: 30, type: "choice", q: "制作下拉选择框，应使用（　）。", opts: ['<input list="x" />', "<select> 与 <option>", "<textarea> 与 <option>", "<ul> 与 <li>"], ans: 1 },
+      { id: "c31", num: 31, type: "choice", q: "让用户输入密码、输入内容以圆点显示，应使用（　）。", opts: ['<input type="password" />', '<input type="text" />', '<input type="hidden" />', '<input type="file" />'], ans: 0 },
+      { id: "c32", num: 32, type: "choice", q: "CSS 在网页中的主要作用是（　）。", opts: ["描述页面结构与内容", "控制页面的表现与样式", "处理服务器数据", "实现表单验证"], ans: 1 },
+      { id: "c33", num: 33, type: "choice", q: "下列不属于教材所述三种引入 CSS 方式的是（　）。", opts: ["行内式", "内嵌式", "链入式", '<script src="style.css"><\/script>'], ans: 3 },
+      { id: "c34", num: 34, type: "choice", q: "类选择器的正确写法是（　）。", opts: ["#nav", ".nav", "*nav", "@nav"], ans: 1 },
+      { id: "c35", num: 35, type: "choice", q: "id 选择器的正确写法是（　）。", opts: [".header", "#header", "header()", "[header]"], ans: 1 },
+      { id: "c36", num: 36, type: "choice", q: "作用范围最广、可匹配所有元素的选择器是（　）。", opts: ["标记选择器", "类选择器", "id 选择器", "通配符选择器"], ans: 3 },
+      { id: "c37", num: 37, type: "choice", q: "同一元素同时被标记选择器、类选择器、id 选择器命中，生效的样式来自（　）。", opts: ["标记选择器", "类选择器", "id 选择器", "后写的那个"], ans: 2 },
+      { id: "c38", num: 38, type: "choice", q: "CSS 盒子模型由内到外的四层依次是（　）。", opts: ["内容、边框、内边距、外边距", "内容、内边距、边框、外边距", "内边距、内容、外边距、边框", "外边距、边框、内边距、内容"], ans: 1 },
+      { id: "c39", num: 39, type: "choice", q: "一个盒子 width 为 200px，左右内边距各 10px，左右边框各 1px，无外边距，其总宽度为（　）。", opts: ["200px", "222px", "212px", "232px"], ans: 1 },
+      { id: "c40", num: 40, type: "choice", q: "padding:5px 10px 15px 20px; 表示的内边距顺序是（　）。", opts: ["上 5、右 10、下 15、左 20", "上 5、下 10、左 15、右 20", "左 5、右 10、上 15、下 20", "上 20、右 15、下 10、左 5"], ans: 0 },
+      { id: "c41", num: 41, type: "choice", q: "设置文字字号应使用（　）。", opts: ["font-size", "font-family", "font-weight", "line-height"], ans: 0 },
+      { id: "c42", num: 42, type: "choice", q: "设置文字使用的字体（如“微软雅黑”）应使用（　）。", opts: ["font", "font-family", "font-style", "text-font"], ans: 1 },
+      { id: "c43", num: 43, type: "choice", q: "设置文字颜色应使用（　）。", opts: ["background-color", "color", "text-color", "font-color"], ans: 1 },
+      { id: "c44", num: 44, type: "choice", q: "设置行间距（行高）应使用（　）。", opts: ["letter-spacing", "line-height", "text-indent", "word-spacing"], ans: 1 },
+      { id: "c45", num: 45, type: "choice", q: "让段落文字在容器内水平居中，应使用（　）。", opts: ["text-align:center;", "text-indent:center;", "line-height:center;", "margin:center;"], ans: 0 },
+      { id: "c46", num: 46, type: "choice", q: "设置段落首行缩进两个字符，应使用（　）。", opts: ["text-align:2em;", "text-indent:2em;", "padding-left:2em;", "line-height:2em;"], ans: 1 },
+      { id: "c47", num: 47, type: "choice", q: "为文字添加下划线，正确的写法是（　）。", opts: ["text-decoration:underline;", "text-decoration:line-through;", "font-style:italic;", "font-weight:bold;"], ans: 0 },
+      { id: "c48", num: 48, type: "choice", q: "设置字体加粗应使用（　）。", opts: ["font-weight:bold;", "font-style:italic;", "text-align:bold;", "font-size:bold;"], ans: 0 },
+      { id: "c49", num: 49, type: "choice", q: "设置背景图像不平铺、只显示一次，应使用（　）。", opts: ["background-repeat:no-repeat;", "background-repeat:repeat;", "background-repeat:repeat-x;", "background-repeat:fixed;"], ans: 0 },
+      { id: "c50", num: 50, type: "choice", q: "div 元素的默认 display 值是（　）。", opts: ["inline", "block", "inline-block", "none"], ans: 1 },
+      { id: "c51", num: 51, type: "choice", q: "span 元素的默认 display 值是（　）。", opts: ["block", "inline", "inline-block", "none"], ans: 1 },
+      { id: "c52", num: 52, type: "choice", q: "希望元素可以设置宽高、但又不独占一行，display 应取值为（　）。", opts: ["inline", "block", "inline-block", "none"], ans: 2 },
+      { id: "c53", num: 53, type: "choice", q: "display:none; 的效果是（　）。", opts: ["隐藏但保留占位", "隐藏且不占空间", "变为行内元素", "透明显示"], ans: 1 },
+      { id: "c54", num: 54, type: "choice", q: "float 属性的常用取值不包括（　）。", opts: ["left", "right", "none", "center"], ans: 3 },
+      { id: "c55", num: 55, type: "choice", q: "元素设置浮动后，最直接的变化是（　）。", opts: ["脱离标准文档流，不再占原位置", "自动居中", "变成行内元素", "固定在页面顶部"], ans: 0 },
+      { id: "c56", num: 56, type: "choice", q: "清除元素左侧浮动影响的属性写法是（　）。", opts: ["clear:left;", "float:left;", "overflow:left;", "position:left;"], ans: 0 },
+      { id: "c57", num: 57, type: "choice", q: "给父元素设置（　）可以清除子元素浮动带来的高度塌陷。", opts: ["overflow:hidden;", "overflow:visible;", "float:none;", "position:static;"], ans: 0 },
+      { id: "c58", num: 58, type: "choice", q: "position 属性的默认值是（　）。", opts: ["static", "relative", "absolute", "fixed"], ans: 0 },
+      { id: "c59", num: 59, type: "choice", q: "设置元素四个角为圆角，应使用（　）。", opts: ["border-radius", "box-shadow", "border-style", "outline"], ans: 0 },
+      { id: "c60", num: 60, type: "choice", q: "给盒子添加外阴影，应使用（　）。", opts: ["text-shadow", "box-shadow", "border-shadow", "background-shadow"], ans: 1 },
+      { id: "c61", num: 61, type: "choice", q: "指定哪些 CSS 属性参与过渡，应使用（　）。", opts: ["transition-property", "transition-duration", "transition-delay", "transition-timing-function"], ans: 0 },
+      { id: "c62", num: 62, type: "choice", q: "定义过渡持续时间的属性是（　）。", opts: ["transition-property", "transition-duration", "transition-delay", "transition-timing-function"], ans: 1 },
+      { id: "c63", num: 63, type: "choice", q: "设置过渡却不写 transition-duration，会出现（　）。", opts: ["默认 1 秒过渡", "没有过渡效果，属性瞬间变化", "过渡变慢", "浏览器报错"], ans: 1 },
+      { id: "c64", num: 64, type: "choice", q: "transition 复合属性的参数顺序是（　）。", opts: ["property duration timing-function delay", "duration property delay timing-function", "property delay duration timing-function", "timing-function duration property delay"], ans: 0 },
+      { id: "c65", num: 65, type: "choice", q: "实现元素平移的 transform 函数是（　）。", opts: ["translate()", "scale()", "rotate()", "skew()"], ans: 0 },
+
+      // -------------------- 填空题（30 题，共 69 空） --------------------
+      { id: "b1", num: 1, type: "blank", q: "HTML5 文档的类型声明写作______。", ans: ["<!doctype html>"] },
+      { id: "b2", num: 2, type: "blank", q: '<meta charset="utf-8" /> 中的 charset 属性用于声明文档的______。', ans: ["字符编码"], alts: [["编码", "字符集"]] },
+      { id: "b3", num: 3, type: "blank", q: "引入外部样式表使用______元素，其中 rel 属性值为______，href 属性指定______。", ans: ["<link />", "stylesheet", "样式表文件的地址"], alts: [["<link>", "link"], [], ["样式表地址", "css文件地址", "外部样式表地址", "样式表文件路径", "css路径"]] },
+      { id: "b4", num: 4, type: "blank", q: "<title> 元素必须写在______中，其内容显示在浏览器的______。", ans: ["<head>", "标签页（标题栏）"], alts: [["head"], ["标签页", "标题栏", "浏览器标签页", "选项卡"]] },
+      { id: "b5", num: 5, type: "blank", q: "HTML 注释以______开始，以______结束。", ans: ["<!--", "-->"] },
+      { id: "b6", num: 6, type: "blank", q: "图像标签中指定图片地址的属性是______，指定替代文字的属性是______。", ans: ["src", "alt"] },
+      { id: "b7", num: 7, type: "blank", q: "超链接使用______标签，其______属性指定跳转地址，______属性指定打开窗口方式。", ans: ["<a>", "href", "target"], alts: [["a"], [], []] },
+      { id: "b8", num: 8, type: "blank", q: "无序列表由______和______两个标签配合完成，有序列表由______和______配合完成。", ans: ["<ul>", "<li>", "<ol>", "<li>"], alts: [["ul"], ["li"], ["ol"], ["li"]] },
+      { id: "b9", num: 9, type: "blank", q: "______是块级容器，默认独占一行；______是行内容器，不会独占一行。", ans: ["div", "span"], alts: [["<div>"], ["<span>"]] },
+      { id: "b10", num: 10, type: "blank", q: "嵌入外部页面使用______标签，通过______属性指定地址。", ans: ["iframe", "src"], alts: [["<iframe>"], []] },
+      { id: "b11", num: 11, type: "blank", q: "段落使用______标签定义；若只想换行而不另起新段落，应使用______标签。", ans: ["<p>", "<br />"], alts: [["p"], ["<br>", "br"]] },
+      { id: "b12", num: 12, type: "blank", q: "表单由______、______和______三部分构成。", ans: ["表单控件", "提示信息", "表单域"] },
+      { id: "b13", num: 13, type: "blank", q: "form 的______属性指定处理表单数据的服务器地址，______属性指定提交方式。", ans: ["action", "method"] },
+      { id: "b14", num: 14, type: "blank", q: '单行文本框写作 <input type="______" />，密码框写作 <input type="______" />。', ans: ["text", "password"] },
+      { id: "b15", num: 15, type: "blank", q: "占位提示文字使用______属性，多行文本框使用______标签。", ans: ["placeholder", "<textarea>"], alts: [[], ["textarea"]] },
+      { id: "b16", num: 16, type: "blank", q: "下拉菜单使用______标签，其选项使用______标签，默认选中项使用______属性。", ans: ["<select>", "<option>", "selected"], alts: [["select"], ["option"], []] },
+      { id: "b17", num: 17, type: "blank", q: "HTML 引入 CSS 的三种方式为______、______和______。", ans: ["行内式", "内嵌式", "链入式"] },
+      { id: "b18", num: 18, type: "blank", q: "类选择器用______标识，id 选择器用______标识，通配符选择器用______表示。", ans: [".", "#", "*"] },
+      { id: "b19", num: 19, type: "blank", q: "box-sizing 的两个常用取值是______和______。", ans: ["content-box", "border-box"] },
+      { id: "b20", num: 20, type: "blank", q: "设置字号用______属性，设置字体用______属性，设置字体粗细用______属性。", ans: ["font-size", "font-family", "font-weight"] },
+      { id: "b21", num: 21, type: "blank", q: "设置文字颜色用______属性，设置背景颜色用______属性。", ans: ["color", "background-color"] },
+      { id: "b22", num: 22, type: "blank", q: "设置行高的属性是______，设置首行缩进的属性是______。", ans: ["line-height", "text-indent"] },
+      { id: "b23", num: 23, type: "blank", q: "使文本水平居中的代码是______。", ans: ["text-align:center;"] },
+      { id: "b24", num: 24, type: "blank", q: "给文字加下划线的代码是______，取消文字装饰的取值是______。", ans: ["text-decoration:underline;", "text-decoration:none;"], alts: [[], ["none"]] },
+      { id: "b25", num: 25, type: "blank", q: "display 的四个常用取值是 inline、______、______和______。", ans: ["block", "inline-block", "none"] },
+      { id: "b26", num: 26, type: "blank", q: "float 的三个取值是______、______和______。", ans: ["left", "right", "none"] },
+      { id: "b27", num: 27, type: "blank", q: "绝对定位元素的父元素通常设置______，这一经验称为“______”。", ans: ["position:relative", "子绝父相"] },
+      { id: "b28", num: 28, type: "blank", q: "清除浮动的三种常用方法是：使用空标记并设置______、为父元素设置______、使用 after 伪对象。", ans: ["clear:both", "overflow:hidden"] },
+      { id: "b29", num: 29, type: "blank", q: "设置圆角的属性是______，设置盒子阴影的属性是______。", ans: ["border-radius", "box-shadow"] },
+      { id: "b30", num: 30, type: "blank", q: "过渡的四个子属性是 transition-property、______、______和______。", ans: ["transition-duration", "transition-timing-function", "transition-delay"] },
+
+      // -------------------- 简答题（10 题） --------------------
+      {
+        id: "s1", num: 1, type: "short",
+        q: "写出 HTML5 的基本文档结构，并说明各部分作用。",
+        ans: '结构为 <!doctype html><html><head><meta charset="utf-8"><title>网页标题</title></head><body>页面内容</body></html>。DOCTYPE 告诉浏览器文档类型；html 是根元素；head 存放元信息（编码、标题、样式与脚本引用）；body 承载页面可见内容。',
+        keywords: ["<!doctype html>", "DOCTYPE", "根元素", "元信息", "可见内容"]
+      },
+      {
+        id: "s2", num: 2, type: "short",
+        q: "为什么网页要同时声明 charset 和 viewport？",
+        ans: "charset 声明字符编码，保证中文等非英文字符正确显示，避免乱码；viewport 声明移动端视口宽度与初始缩放，使页面在手机上按设备宽度布局，不会整页缩小成“缩略图”。二者分别解决“文字能否正确显示”和“手机上版面是否可用”。",
+        keywords: ["字符编码", "避免乱码", "视口宽度", "初始缩放", "设备宽度"]
+      },
+      {
+        id: "s3", num: 3, type: "short",
+        q: "比较用 <link> 引入外部样式与用 <style> 写内嵌样式的区别。",
+        ans: "link 引入独立 .css 文件，可被多个页面共享，便于统一改版和浏览器缓存，是站点常用方式；style 写在当前页面的 head 中，只对本文档生效，适合单页少量样式或临时覆盖，但多页重复维护成本高。",
+        keywords: ["独立 .css 文件", "多个页面共享", "浏览器缓存", "只对本文档生效", "维护成本高"]
+      },
+      {
+        id: "s4", num: 4, type: "short",
+        q: "说明 div 与 span 的区别，并各举一个 QQ 首页中的实际用法。",
+        ans: "div 是块级容器，独占一行，可设置宽高，适合划分版面，如 QQ 首页的顶部导航条、新闻卡片区；span 是行内容器，不独占一行，宽高随内容，适合局部文字处理，如导航项后的箭头、卡片标题中的高亮词。",
+        keywords: ["块级容器", "独占一行", "可设置宽高", "行内容器", "不独占一行", "宽高随内容"]
+      },
+      {
+        id: "s5", num: 5, type: "short",
+        q: "写出一张图片的完整标签，并说明 src 与 alt 的作用。",
+        ans: '<img src="images/logo.png" alt="腾讯网标志" />。src 指定图片文件地址，路径错误则图片无法显示；alt 是替换文本，图片无法显示时替代呈现，同时供读屏软件朗读，也帮助搜索引擎理解图片内容。',
+        keywords: ["src", "图片文件地址", "alt", "替换文本", "读屏软件", "搜索引擎"]
+      },
+      {
+        id: "s6", num: 6, type: "short",
+        q: "简述无序列表与有序列表的写法区别及适用场景。",
+        ans: "无序列表写作 <ul><li>项目</li></ul>，各列表项并列、无先后，默认显示圆点，适合导航、栏目、标签；有序列表写作 <ol><li>项目</li></ol>，默认显示数字序号，适合排行榜、步骤说明。",
+        keywords: ["<ul>", "并列、无先后", "圆点", "<ol>", "数字序号", "排行榜"]
+      },
+      {
+        id: "s7", num: 7, type: "short",
+        q: "写出超链接的语法，并说明 href 的三种常见取值。",
+        ans: '<a href="目标地址" target="_self|_blank">链接文字</a>。href 可取外部网址（如 https://www.qq.com）、本站相对路径（如 news.html）、页内锚点（如 #top）；target 取 _self 在原窗口打开（默认），取 _blank 在新窗口打开。',
+        keywords: ["外部网址", "本站相对路径", "页内锚点", "_self", "_blank"]
+      },
+      {
+        id: "s8", num: 8, type: "short",
+        q: "简述表单的三部分构成，并说明 form 的作用。",
+        ans: "表单控件负责接收用户输入（文本框、密码框、单选、复选、按钮等）；提示信息说明每项要填什么；表单域即 form 容器，把控件包裹起来，并统一指定数据提交到哪个地址、用什么方式提交。",
+        keywords: ["表单控件", "提示信息", "表单域", "包裹", "提交到哪个地址", "什么方式提交"]
+      },
+      {
+        id: "s9", num: 9, type: "short",
+        q: "比较 get 与 post 两种提交方式。",
+        ans: "get 把数据附加在 URL 后面，会出现在地址栏，长度受限、保密性差，适合搜索、筛选这类可公开的少量数据；post 把数据放在请求体中，不出现在地址栏，数据量基本不受限制，适合登录、注册、留言等含隐私或数据较多的场景。",
+        keywords: ["URL 后面", "地址栏", "长度受限", "保密性差", "请求体", "隐私"]
+      },
+      {
+        id: "s10", num: 10, type: "short",
+        q: "说明盒子模型的构成，并写出总宽度、总高度的计算方法。",
+        ans: "盒子由内容（width/height）、内边距 padding、边框 border、外边距 margin 四层组成。总宽度=width+左右内边距+左右边框+左右外边距；总高度=height+上下内边距+上下边框+上下外边距。布局时要按总尺寸计算，不能只看 width。",
+        keywords: ["内容", "内边距 padding", "边框 border", "外边距 margin", "总宽度", "总高度"]
+      }
+    ];
+
+    /* ==========================================================================
+       二、安全转义与代码胶囊格式化工具
+       ========================================================================== */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * 先严格转义 HTML，再将转义后的 HTML 标签与常见 CSS 代码片段包裹为 .code-pill
+     */
+    function formatRichText(str) {
+      let safe = escapeHtml(str);
+      // 匹配转义后的 HTML 标签（含注释 <!-- ... -->）
+      safe = safe.replace(/(&lt;!--[\s\S]*?--&gt;|&lt;\/?[a-zA-Z!][^&]*?&gt;)/g, '<code class="code-pill">$1</code>');
+      return safe;
+    }
+
+    /**
+     * 为简答题参考答案高亮得分关键词（先转义，再高亮）
+     */
+    function formatShortAnswer(ans, keywords) {
+      let html = escapeHtml(ans);
+      if (Array.isArray(keywords)) {
+        keywords.forEach((kw) => {
+          const escKw = escapeHtml(kw).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          const reg = new RegExp(escKw, "g");
+          html = html.replace(reg, '<span class="kw-highlight">$&</span>');
+        });
+      }
+      return html;
+    }
+
+    /* ==========================================================================
+       三、填空题智能宽松判题引擎
+       ========================================================================== */
+    function normalizeBlank(str) {
+      return String(str || "")
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .replace(/\s*:\s*/g, ":")
+        .replace(/\s*;\s*/g, ";")
+        .replace(/;+$/, "") // 末尾分号可选
+        .replace(/\/\s*>/g, ">") // <br /> 与 <br> 视为等价
+        .replace(/\s+>/g, ">");
+    }
+
+    function checkSingleBlank(userVal, stdAns, altList) {
+      const u = normalizeBlank(userVal);
+      if (!u) return false;
+      const candidates = [stdAns, ...(altList || [])];
+      for (const c of candidates) {
+        const nc = normalizeBlank(c);
+        if (u === nc) return true;
+        // 兼容标签省略尖括号，如 <link /> 与 link、<a> 与 a
+        if (nc.startsWith("<") && nc.endsWith(">")) {
+          const inner = nc.slice(1, -1).trim();
+          if (u === inner) return true;
+        }
+      }
+      return false;
+    }
+
+    /* ==========================================================================
+       四、状态管理与 localStorage 持久化
+       ========================================================================== */
+    const STORAGE_KEY = "html5_css_quiz_v1";
+
+    const defaultState = {
+      records: {}, // { [id]: { status: 'correct'|'wrong', userAns: any } }
+      wrongIds: [],
+      starIds: [],
+      theme: "light",
+      autoNext: false
+    };
+
+    let store = loadStore();
+    let ui = {
+      filter: "all",     // all | choice | blank | short | wrong | star
+      mode: "practice",  // practice | study | exam
+      randomOrder: false,
+      list: [],          // 当前题目对象列表
+      idx: 0,            // 当前索引
+      // 模拟考试临时状态
+      examIds: [],
+      examAnswers: {},   // { [id]: any }
+      examStartTime: 0,
+      examTimerId: null,
+      examSubmitted: false
+    };
+
+    function loadStore() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        const parsed = JSON.parse(raw);
+        return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {
+        showToast("本地存储空间不足，进度可能未保存");
+      }
+    }
+
+    function addWrong(id) {
+      if (!store.wrongIds.includes(id)) {
+        store.wrongIds.push(id);
+      }
+    }
+
+    function removeWrong(id) {
+      store.wrongIds = store.wrongIds.filter((x) => x !== id);
+    }
+
+    function toggleStar(id) {
+      if (store.starIds.includes(id)) {
+        store.starIds = store.starIds.filter((x) => x !== id);
+        showToast("已取消收藏");
+      } else {
+        store.starIds.push(id);
+        showToast("已加入收藏夹 ★");
+      }
+      saveStore();
+      updateCounts();
+      renderCurrentQuestion();
+    }
+
+    /* ==========================================================================
+       五、列表构建与筛选
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function rebuildList(keepCurrentId) {
+      let prevId = keepCurrentId && ui.list[ui.idx] ? ui.list[ui.idx].id : null;
+
+      if (ui.mode === "exam") {
+        ui.list = ui.examIds.map((id) => QUESTIONS.find((q) => q.id === id)).filter(Boolean);
+      } else {
+        let base = QUESTIONS.slice();
+        if (ui.filter === "choice") base = base.filter((q) => q.type === "choice");
+        else if (ui.filter === "blank") base = base.filter((q) => q.type === "blank");
+        else if (ui.filter === "short") base = base.filter((q) => q.type === "short");
+        else if (ui.filter === "wrong") base = base.filter((q) => store.wrongIds.includes(q.id));
+        else if (ui.filter === "star") base = base.filter((q) => store.starIds.includes(q.id));
+
+        if (ui.randomOrder) base = shuffleArray(base);
+        ui.list = base;
+      }
+
+      if (prevId) {
+        const found = ui.list.findIndex((q) => q.id === prevId);
+        ui.idx = found >= 0 ? found : 0;
+      } else {
+        ui.idx = Math.min(ui.idx, Math.max(0, ui.list.length - 1));
+      }
+
+      updateCounts();
+      renderCurrentQuestion();
+    }
+
+    function updateCounts() {
+      document.getElementById("cntAll").textContent = QUESTIONS.length;
+      document.getElementById("cntChoice").textContent = QUESTIONS.filter((q) => q.type === "choice").length;
+      document.getElementById("cntBlank").textContent = QUESTIONS.filter((q) => q.type === "blank").length;
+      document.getElementById("cntShort").textContent = QUESTIONS.filter((q) => q.type === "short").length;
+      document.getElementById("cntWrong").textContent = store.wrongIds.length;
+      document.getElementById("cntStar").textContent = store.starIds.length;
+
+      const doneIds = Object.keys(store.records);
+      const correctCount = doneIds.filter((id) => store.records[id].status === "correct").length;
+      const acc = doneIds.length ? Math.round((correctCount / doneIds.length) * 100) : 0;
+
+      document.getElementById("statListPos").textContent = ui.list.length ? `${ui.idx + 1} / ${ui.list.length}` : "0 / 0";
+      document.getElementById("statDone").textContent = `${doneIds.length} / ${QUESTIONS.length}`;
+      document.getElementById("statAcc").textContent = `${acc}%`;
+
+      const pct = ui.list.length ? Math.round(((ui.idx + 1) / ui.list.length) * 100) : 0;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+
+      if (ui.mode === "exam") {
+        const answered = Object.keys(ui.examAnswers).length;
+        document.getElementById("examProgressText").textContent = `已作答 ${answered} / ${ui.list.length} 题`;
+      }
+    }
+
+    /* ==========================================================================
+       六、渲染当前题目卡片
+       ========================================================================== */
+    function renderCurrentQuestion() {
+      const card = document.getElementById("quizCard");
+      updateCounts();
+
+      if (!ui.list.length) {
+        const emptyMsg = ui.filter === "wrong"
+          ? "太棒了！错题本目前是空的，继续保持！"
+          : ui.filter === "star"
+          ? "收藏夹还是空的，点击题目右上角「☆ 收藏」即可添加重点题。"
+          : "当前筛选条件下没有题目。";
+        card.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji">🎉</div>
+            <div style="font-size:15px;font-weight:600;margin-bottom:8px;">${escapeHtml(emptyMsg)}</div>
+            <button class="btn btn-primary" onclick="switchFilter('all')">返回全部题库</button>
+          </div>`;
+        return;
+      }
+
+      const q = ui.list[ui.idx];
+      const isStar = store.starIds.includes(q.id);
+      const typeLabel = q.type === "choice" ? "选择题" : q.type === "blank" ? `填空题（${q.ans.length}空）` : "简答题";
+      const rec = store.records[q.id];
+
+      // 同步手机底部收藏按钮状态
+      const mobStar = document.getElementById("mobStar");
+      mobStar.textContent = isStar ? "★ 已收藏" : "☆ 收藏";
+      mobStar.style.color = isStar ? "var(--warning)" : "";
+
+      let bodyHtml = "";
+      if (q.type === "choice") bodyHtml = renderChoiceBody(q, rec);
+      else if (q.type === "blank") bodyHtml = renderBlankBody(q, rec);
+      else bodyHtml = renderShortBody(q, rec);
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="q-tags">
+            <span class="q-type-badge">${escapeHtml(typeLabel)}</span>
+            <span class="q-index">第 ${ui.idx + 1} / ${ui.list.length} 题</span>
+            <span class="q-origin">原题号 #${q.num}</span>
+          </div>
+          <button class="star-btn ${isStar ? "starred" : ""}" id="btnCardStar">
+            ${isStar ? "★ 已收藏" : "☆ 收藏"}
+          </button>
+        </div>
+        ${bodyHtml}
+        <div class="desktop-nav">
+          <button class="btn btn-secondary" id="btnPrev" ${ui.idx === 0 ? "disabled style='opacity:0.45;cursor:not-allowed;'" : ""}>← 上一题</button>
+          <span class="shortcut-hint">快捷键：A/B/C/D 或 1-4 选择 · ← / → 切题</span>
+          <button class="btn btn-primary" id="btnNext" ${ui.idx === ui.list.length - 1 ? "disabled style='opacity:0.45;cursor:not-allowed;'" : ""}>下一题 →</button>
+        </div>
+      `;
+
+      // 绑定通用事件
+      document.getElementById("btnCardStar").onclick = () => toggleStar(q.id);
+      const btnPrev = document.getElementById("btnPrev");
+      const btnNext = document.getElementById("btnNext");
+      if (btnPrev) btnPrev.onclick = () => goStep(-1);
+      if (btnNext) btnNext.onclick = () => goStep(1);
+
+      // 绑定各题型专属事件
+      if (q.type === "choice") bindChoiceEvents(q);
+      else if (q.type === "blank") bindBlankEvents(q);
+      else bindShortEvents(q);
+    }
+
+    /* ---------- 1. 选择题渲染与交互 ---------- */
+    function renderChoiceBody(q, rec) {
+      const letters = ["A", "B", "C", "D"];
+      const isStudy = ui.mode === "study";
+      const isExam = ui.mode === "exam";
+      const examChoice = isExam ? ui.examAnswers[q.id] : undefined;
+      const showResult = isStudy || (isExam && ui.examSubmitted) || (!isExam && rec);
+
+      const optsHtml = q.opts.map((opt, i) => {
+        let cls = "option-btn";
+        if (isExam && !ui.examSubmitted) {
+          if (examChoice === i) cls += " selected";
+        } else if (showResult) {
+          const chosen = isExam ? examChoice : (rec ? rec.userAns : -1);
+          if (i === q.ans) cls += " correct";
+          else if (chosen === i && i !== q.ans) cls += " wrong";
+        }
+        return `
+          <button class="${cls}" data-opt="${i}">
+            <span class="option-letter">${letters[i]}</span>
+            <span class="option-text">${formatRichText(opt)}</span>
+          </button>`;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (isStudy) {
+        feedbackHtml = `
+          <div class="feedback-box ok">
+            <div class="feedback-title">📖 背题模式 · 标准答案：${letters[q.ans]}</div>
+            <div class="feedback-content">${formatRichText(q.opts[q.ans])}</div>
+          </div>`;
+      } else if (!isExam && rec) {
+        const ok = rec.status === "correct";
+        feedbackHtml = `
+          <div class="feedback-box ${ok ? "ok" : "err"}">
+            <div class="feedback-title">
+              <span>${ok ? "✅ 回答正确！" : `❌ 回答错误，正确答案是 ${letters[q.ans]}`}</span>
+              ${store.wrongIds.includes(q.id) && ok ? '<button class="btn btn-secondary" style="padding:4px 10px;font-size:12px;" id="btnRemoveWrong">移出错题本</button>' : ""}
+            </div>
+            <div class="feedback-content">正确答案：<strong>${letters[q.ans]}</strong>. ${formatRichText(q.opts[q.ans])}</div>
+          </div>`;
+      } else if (isExam && ui.examSubmitted) {
+        const ok = examChoice === q.ans;
+        feedbackHtml = `
+          <div class="feedback-box ${ok ? "ok" : "err"}">
+            <div class="feedback-title">${ok ? "✅ 本题答对" : `❌ 本题答错（正确答案：${letters[q.ans]}）`}</div>
+            <div class="feedback-content">${formatRichText(q.opts[q.ans])}</div>
+          </div>`;
+      }
+
+      return `
+        <div class="question-stem">${formatRichText(q.q)}</div>
+        <div class="options-list">${optsHtml}</div>
+        ${feedbackHtml}
+      `;
+    }
+
+    function bindChoiceEvents(q) {
+      const btns = document.querySelectorAll(".option-btn");
+      btns.forEach((btn) => {
+        btn.onclick = () => handleChoiceSelect(q, Number(btn.dataset.opt));
+      });
+      const rmBtn = document.getElementById("btnRemoveWrong");
+      if (rmBtn) {
+        rmBtn.onclick = () => {
+          removeWrong(q.id);
+          saveStore();
+          showToast("已移出错题本");
+          rebuildList(false);
+        };
+      }
+    }
+
+    function handleChoiceSelect(q, optIndex) {
+      if (ui.mode === "study") return;
+      if (ui.mode === "exam") {
+        if (ui.examSubmitted) return;
+        ui.examAnswers[q.id] = optIndex;
+        renderCurrentQuestion();
+        return;
+      }
+
+      const ok = optIndex === q.ans;
+      store.records[q.id] = { status: ok ? "correct" : "wrong", userAns: optIndex };
+      if (!ok) addWrong(q.id);
+      saveStore();
+      renderCurrentQuestion();
+
+      if (ok && store.autoNext && ui.idx < ui.list.length - 1) {
+        setTimeout(() => goStep(1), 420);
+      }
+    }
+
+    /* ---------- 2. 填空题渲染与交互 ---------- */
+    function renderBlankBody(q, rec) {
+      const isStudy = ui.mode === "study";
+      const isExam = ui.mode === "exam";
+      let blankCounter = 0;
+      const stemWithBadges = formatRichText(q.q).replace(/______/g, () => {
+        blankCounter++;
+        return `<span class="blank-inline-tag">(${blankCounter})</span>`;
+      });
+
+      const savedVals = isExam
+        ? (ui.examAnswers[q.id] || q.ans.map(() => ""))
+        : (rec && Array.isArray(rec.userAns) ? rec.userAns : q.ans.map(() => ""));
+
+      const showResult = isStudy || (isExam && ui.examSubmitted) || (!isExam && rec);
+
+      const inputsHtml = q.ans.map((std, i) => {
+        const val = savedVals[i] || "";
+        let cls = "blank-input";
+        if (!isStudy && showResult) {
+          const isManualOk = !isExam && rec && rec.manualOk;
+          const ok = isManualOk || checkSingleBlank(val, std, q.alts ? q.alts[i] : null);
+          cls += ok ? " is-correct" : " is-wrong";
+        }
+        return `
+          <div class="blank-row">
+            <span class="blank-label">第 ${i + 1} 空</span>
+            <input type="text" class="${cls}" data-blank-idx="${i}" value="${escapeHtml(isStudy ? std : val)}"
+              placeholder="请输入第 ${i + 1} 空答案..." ${isStudy || (isExam && ui.examSubmitted) ? "readonly" : ""} autocomplete="off" spellcheck="false" />
+          </div>`;
+      }).join("");
+
+      let actionsHtml = "";
+      if (!isStudy && !isExam) {
+        actionsHtml = `
+          <div class="action-row">
+            <button class="btn btn-primary" id="btnCheckBlank">提交核对 (Enter)</button>
+            <button class="btn btn-secondary" id="btnShowBlankAns">直接显示答案</button>
+          </div>`;
+      }
+
+      let feedbackHtml = "";
+      if (isStudy) {
+        feedbackHtml = `
+          <div class="feedback-box ok">
+            <div class="feedback-title">📖 背题模式 · 标准答案</div>
+            <div class="feedback-content">${q.ans.map((a, i) => `第 ${i + 1} 空：${formatRichText(a)}`).join("<br>")}</div>
+          </div>`;
+      } else if (!isExam && rec) {
+        const ok = rec.status === "correct";
+        feedbackHtml = `
+          <div class="feedback-box ${ok ? "ok" : "err"}">
+            <div class="feedback-title">
+              <span>${ok ? "✅ 全部正确！" : "❌ 存在错误或未填项，请核对标准答案"}</span>
+            </div>
+            <div class="feedback-content">
+              ${q.ans.map((a, i) => `第 ${i + 1} 空：<strong>${escapeHtml(a)}</strong>`).join("<br>")}
+            </div>
+            ${!ok ? `
+              <div class="action-row" style="margin-top:10px;">
+                <button class="btn btn-secondary" id="btnManualOk" style="padding:6px 12px;font-size:13px;">✅ 我觉得我对了（手动标记掌握）</button>
+              </div>` : (store.wrongIds.includes(q.id) ? `
+              <div class="action-row" style="margin-top:10px;">
+                <button class="btn btn-secondary" id="btnRemoveWrong" style="padding:6px 12px;font-size:13px;">移出错题本</button>
+              </div>` : "")}
+          </div>`;
+      } else if (isExam && ui.examSubmitted) {
+        const allOk = q.ans.every((std, i) => checkSingleBlank(savedVals[i] || "", std, q.alts ? q.alts[i] : null));
+        feedbackHtml = `
+          <div class="feedback-box ${allOk ? "ok" : "err"}">
+            <div class="feedback-title">${allOk ? "✅ 本题全对" : "❌ 本题有误"}</div>
+            <div class="feedback-content">
+              ${q.ans.map((a, i) => `第 ${i + 1} 空：<strong>${escapeHtml(a)}</strong>`).join("<br>")}
+            </div>
+          </div>`;
+      }
+
+      return `
+        <div class="question-stem">${stemWithBadges}</div>
+        <div class="blank-inputs">${inputsHtml}</div>
+        ${actionsHtml}
+        ${feedbackHtml}
+      `;
+    }
+
+    function bindBlankEvents(q) {
+      const inputs = Array.from(document.querySelectorAll(".blank-input"));
+
+      if (ui.mode === "exam" && !ui.examSubmitted) {
+        inputs.forEach((inp) => {
+          inp.oninput = () => {
+            ui.examAnswers[q.id] = inputs.map((el) => el.value);
+            updateCounts();
+          };
+        });
+        return;
+      }
+
+      const submitFn = () => {
+        const vals = inputs.map((el) => el.value);
+        const allOk = q.ans.every((std, i) => checkSingleBlank(vals[i], std, q.alts ? q.alts[i] : null));
+        store.records[q.id] = { status: allOk ? "correct" : "wrong", userAns: vals };
+        if (!allOk) addWrong(q.id);
+        saveStore();
+        renderCurrentQuestion();
+        if (allOk && store.autoNext && ui.idx < ui.list.length - 1) {
+          setTimeout(() => goStep(1), 500);
+        }
+      };
+
+      inputs.forEach((inp) => {
+        inp.onkeydown = (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            submitFn();
+          }
+        };
+      });
+
+      const btnCheck = document.getElementById("btnCheckBlank");
+      if (btnCheck) btnCheck.onclick = submitFn;
+
+      const btnShow = document.getElementById("btnShowBlankAns");
+      if (btnShow) {
+        btnShow.onclick = () => {
+          const vals = inputs.map((el) => el.value);
+          store.records[q.id] = { status: "wrong", userAns: vals };
+          addWrong(q.id);
+          saveStore();
+          renderCurrentQuestion();
+        };
+      }
+
+      const btnManual = document.getElementById("btnManualOk");
+      if (btnManual) {
+        btnManual.onclick = () => {
+          const vals = inputs.map((el) => el.value);
+          store.records[q.id] = { status: "correct", userAns: vals, manualOk: true };
+          removeWrong(q.id);
+          saveStore();
+          showToast("已手动标记为掌握");
+          renderCurrentQuestion();
+        };
+      }
+
+      const rmBtn = document.getElementById("btnRemoveWrong");
+      if (rmBtn) {
+        rmBtn.onclick = () => {
+          removeWrong(q.id);
+          saveStore();
+          showToast("已移出错题本");
+          rebuildList(false);
+        };
+      }
+    }
+
+    /* ---------- 3. 简答题渲染与交互 ---------- */
+    function renderShortBody(q, rec) {
+      const isStudy = ui.mode === "study";
+      const isExam = ui.mode === "exam";
+      const savedText = isExam ? (ui.examAnswers[q.id] || "") : (rec && typeof rec.userAns === "string" ? rec.userAns : "");
+      const showAnsDefault = isStudy || (isExam && ui.examSubmitted);
+
+      return `
+        <div class="question-stem">${formatRichText(q.q)}</div>
+        ${!isStudy ? `<textarea class="short-textarea" id="shortInput" placeholder="可在此默写你的答案要点（选填）..." ${isExam && ui.examSubmitted ? "readonly" : ""}>${escapeHtml(savedText)}</textarea>` : ""}
+        ${!isStudy && !isExam ? `
+          <div class="action-row">
+            <button class="btn btn-primary" id="btnToggleShortAns">👀 查看参考答案</button>
+          </div>` : ""}
+        <div class="feedback-box ${rec && rec.status === "correct" ? "ok" : rec && rec.status === "wrong" ? "err" : ""}" id="shortAnsBox" style="display:${showAnsDefault ? "block" : "none"};">
+          <div class="feedback-title">💡 参考答案（已高亮核心得分点）</div>
+          <div class="feedback-content">${formatShortAnswer(q.ans, q.keywords)}</div>
+          ${!isStudy && !isExam ? `
+            <div class="action-row" style="margin-top:14px;">
+              <button class="btn btn-success" id="btnShortMaster">✅ 已掌握（移出错题本）</button>
+              <button class="btn btn-danger" id="btnShortBlur">❌ 还模糊（加入错题本）</button>
+            </div>` : ""}
+        </div>
+      `;
+    }
+
+    function bindShortEvents(q) {
+      const textarea = document.getElementById("shortInput");
+      if (textarea && ui.mode === "exam" && !ui.examSubmitted) {
+        textarea.oninput = () => {
+          ui.examAnswers[q.id] = textarea.value;
+          updateCounts();
+        };
+      }
+
+      const btnToggle = document.getElementById("btnToggleShortAns");
+      const box = document.getElementById("shortAnsBox");
+      if (btnToggle && box) {
+        btnToggle.onclick = () => {
+          const isHidden = box.style.display === "none";
+          box.style.display = isHidden ? "block" : "none";
+          btnToggle.textContent = isHidden ? "🙈 隐藏参考答案" : "👀 查看参考答案";
+        };
+      }
+
+      const btnMaster = document.getElementById("btnShortMaster");
+      if (btnMaster) {
+        btnMaster.onclick = () => {
+          store.records[q.id] = { status: "correct", userAns: textarea ? textarea.value : "" };
+          removeWrong(q.id);
+          saveStore();
+          showToast("已标记为掌握 ✅");
+          if (store.autoNext && ui.idx < ui.list.length - 1) goStep(1);
+          else renderCurrentQuestion();
+        };
+      }
+
+      const btnBlur = document.getElementById("btnShortBlur");
+      if (btnBlur) {
+        btnBlur.onclick = () => {
+          store.records[q.id] = { status: "wrong", userAns: textarea ? textarea.value : "" };
+          addWrong(q.id);
+          saveStore();
+          showToast("已加入错题本，考前重点复习");
+          renderCurrentQuestion();
+        };
+      }
+    }
+
+    /* ==========================================================================
+       七、模拟考试逻辑（30 单选 + 10 填空 + 5 简答）
+       ========================================================================== */
+    function startExam() {
+      const choices = shuffleArray(QUESTIONS.filter((q) => q.type === "choice")).slice(0, 30);
+      const blanks = shuffleArray(QUESTIONS.filter((q) => q.type === "blank")).slice(0, 10);
+      const shorts = shuffleArray(QUESTIONS.filter((q) => q.type === "short")).slice(0, 5);
+
+      ui.mode = "exam";
+      ui.examIds = [...choices, ...blanks, ...shorts].map((q) => q.id);
+      ui.examAnswers = {};
+      ui.examSubmitted = false;
+      ui.examStartTime = Date.now();
+      ui.idx = 0;
+
+      document.getElementById("examBanner").classList.add("show");
+      document.getElementById("btnSubmitExam").style.display = "";
+      updateModeButtons();
+
+      if (ui.examTimerId) clearInterval(ui.examTimerId);
+      ui.examTimerId = setInterval(updateExamTimer, 1000);
+      updateExamTimer();
+
+      rebuildList(false);
+      showToast("模拟考试已开始，加油！");
+    }
+
+    function updateExamTimer() {
+      const sec = Math.floor((Date.now() - ui.examStartTime) / 1000);
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      document.getElementById("examTimer").textContent = `${m}:${s}`;
+    }
+
+    function submitExam() {
+      if (ui.examSubmitted) return;
+      ui.examSubmitted = true;
+      if (ui.examTimerId) clearInterval(ui.examTimerId);
+      document.getElementById("btnSubmitExam").style.display = "none";
+
+      let choiceRight = 0;
+      let blankRight = 0;
+      let wrongCount = 0;
+
+      ui.list.forEach((q) => {
+        if (q.type === "choice") {
+          const ok = ui.examAnswers[q.id] === q.ans;
+          if (ok) choiceRight++;
+          else { wrongCount++; addWrong(q.id); }
+          store.records[q.id] = { status: ok ? "correct" : "wrong", userAns: ui.examAnswers[q.id] };
+        } else if (q.type === "blank") {
+          const vals = ui.examAnswers[q.id] || [];
+          const ok = q.ans.every((std, i) => checkSingleBlank(vals[i] || "", std, q.alts ? q.alts[i] : null));
+          if (ok) blankRight++;
+          else { wrongCount++; addWrong(q.id); }
+          store.records[q.id] = { status: ok ? "correct" : "wrong", userAns: vals };
+        }
+      });
+
+      saveStore();
+      renderCurrentQuestion();
+
+      const objScore = choiceRight * 2 + blankRight * 4; // 30*2 + 10*4 = 100分客观题折算
+      const timeStr = document.getElementById("examTimer").textContent;
+      document.getElementById("examResultBody").innerHTML = `
+        <div style="text-align:center;padding:10px 0 18px;">
+          <div style="font-size:14px;color:var(--text-secondary);">客观题得分（满分 100 分）</div>
+          <div style="font-size:44px;font-weight:800;color:var(--primary);line-height:1.2;margin:6px 0;">${objScore} 分</div>
+          <div style="font-size:13px;color:var(--text-secondary);">用时：${timeStr}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;">
+          <div style="padding:12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-secondary);">选择题（每题2分）</div>
+            <div style="font-size:18px;font-weight:700;color:var(--success);">${choiceRight} / 30 题</div>
+          </div>
+          <div style="padding:12px;border-radius:10px;background:var(--bg-subtle);border:1px solid var(--border);">
+            <div style="font-size:12px;color:var(--text-secondary);">填空题（每题4分）</div>
+            <div style="font-size:18px;font-weight:700;color:var(--success);">${blankRight} / 10 题</div>
+          </div>
+        </div>
+        <p style="font-size:13.5px;color:var(--text-secondary);margin-bottom:16px;">
+          共 <strong>${wrongCount}</strong> 道错题已自动收录至「错题本」。另外 5 道简答题已展开参考答案，请在卷面中对照复盘。
+        </p>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-primary" data-close="examResultModal">查看试卷解析</button>
+        </div>
+      `;
+      openModal("examResultModal");
+    }
+
+    function exitExam() {
+      if (ui.examTimerId) clearInterval(ui.examTimerId);
+      ui.mode = "practice";
+      ui.examSubmitted = false;
+      document.getElementById("examBanner").classList.remove("show");
+      updateModeButtons();
+      rebuildList(false);
+    }
+
+    /* ==========================================================================
+       八、答题卡、导航、主题与数据管理
+       ========================================================================== */
+    function goStep(delta) {
+      const next = ui.idx + delta;
+      if (next >= 0 && next < ui.list.length) {
+        ui.idx = next;
+        renderCurrentQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function switchFilter(f) {
+      if (ui.mode === "exam") exitExam();
+      ui.filter = f;
+      ui.idx = 0;
+      document.querySelectorAll("#filterRow .chip").forEach((el) => {
+        el.classList.toggle("active", el.dataset.filter === f);
+      });
+      rebuildList(false);
+    }
+
+    function updateModeButtons() {
+      document.querySelectorAll(".seg-btn[data-mode]").forEach((el) => {
+        el.classList.toggle("active", el.dataset.mode === ui.mode);
+      });
+    }
+
+    function renderSheet() {
+      const grid = document.getElementById("sheetGrid");
+      grid.innerHTML = ui.list.map((q, i) => {
+        let cls = "sheet-cell";
+        if (i === ui.idx) cls += " current";
+        if (store.starIds.includes(q.id)) cls += " has-star";
+
+        if (ui.mode === "exam" && !ui.examSubmitted) {
+          if (ui.examAnswers[q.id] !== undefined) cls += " st-answered";
+        } else {
+          const rec = store.records[q.id];
+          if (rec) cls += rec.status === "correct" ? " st-correct" : " st-wrong";
+        }
+        return `<button class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join("");
+
+      grid.querySelectorAll(".sheet-cell").forEach((btn) => {
+        btn.onclick = () => {
+          ui.idx = Number(btn.dataset.jump);
+          renderCurrentQuestion();
+          closeModal("sheetModal");
+        };
+      });
+    }
+
+    function applyTheme(theme) {
+      store.theme = theme;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeIcon").textContent = theme === "dark" ? "☀️" : "🌙";
+      saveStore();
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function askConfirm(title, msg, onOk) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMsg").textContent = msg;
+      const okBtn = document.getElementById("btnConfirmOk");
+      okBtn.onclick = () => {
+        closeModal("confirmModal");
+        onOk();
+      };
+      openModal("confirmModal");
+    }
+
+    /* ==========================================================================
+       九、初始化与全局事件绑定
+       ========================================================================== */
+    function init() {
+      applyTheme(store.theme);
+      document.getElementById("chkAutoNext").checked = !!store.autoNext;
+
+      // 顶部按钮
+      document.getElementById("btnTheme").onclick = () => {
+        applyTheme(store.theme === "dark" ? "light" : "dark");
+      };
+      document.getElementById("btnSheet").onclick = () => {
+        renderSheet();
+        openModal("sheetModal");
+      };
+      document.getElementById("btnData").onclick = () => openModal("dataModal");
+
+      // 折叠控制台
+      document.getElementById("btnTogglePanel").onclick = (e) => {
+        const body = document.getElementById("controlsBody");
+        const collapsed = body.classList.toggle("collapsed");
+        e.target.textContent = collapsed ? "展开面板 ▼" : "收起面板 ▲";
+      };
+
+      // 题型筛选
+      document.querySelectorAll("#filterRow .chip").forEach((chip) => {
+        chip.onclick = () => switchFilter(chip.dataset.filter);
+      });
+
+      // 模式切换
+      document.querySelectorAll(".seg-btn[data-mode]").forEach((btn) => {
+        btn.onclick = () => {
+          const m = btn.dataset.mode;
+          if (m === "exam") {
+            startExam();
+          } else {
+            if (ui.mode === "exam") exitExam();
+            ui.mode = m;
+            updateModeButtons();
+            renderCurrentQuestion();
+          }
+        };
+      });
+
+      // 顺序/乱序
+      document.getElementById("btnOrder").onclick = (e) => {
+        ui.randomOrder = !ui.randomOrder;
+        e.target.textContent = ui.randomOrder ? "🎲 随机乱序" : "🔀 顺序刷题";
+        e.target.classList.toggle("active", ui.randomOrder);
+        rebuildList(false);
+      };
+
+      // 自动下一题
+      document.getElementById("chkAutoNext").onchange = (e) => {
+        store.autoNext = e.target.checked;
+        saveStore();
+      };
+
+      // 模拟考试按钮
+      document.getElementById("btnSubmitExam").onclick = () => {
+        askConfirm("确认交卷", "确定要现在交卷并查看客观题得分吗？", submitExam);
+      };
+      document.getElementById("btnExitExam").onclick = () => {
+        askConfirm("退出模拟考试", "退出后本次模拟作答将不会计分，确定退出吗？", exitExam);
+      };
+
+      // 手机端底部导航
+      document.getElementById("mobPrev").onclick = () => goStep(-1);
+      document.getElementById("mobNext").onclick = () => goStep(1);
+      document.getElementById("mobSheet").onclick = () => {
+        renderSheet();
+        openModal("sheetModal");
+      };
+      document.getElementById("mobStar").onclick = () => {
+        if (ui.list[ui.idx]) toggleStar(ui.list[ui.idx].id);
+      };
+
+      // 数据导出 / 导入 / 清空
+      document.getElementById("btnExport").onclick = () => {
+        const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "html5-css-quiz-progress.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("进度 JSON 已导出");
+      };
+
+      document.getElementById("btnImportTrigger").onclick = () => {
+        document.getElementById("importFile").click();
+      };
+
+      document.getElementById("importFile").onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (!data || typeof data.records !== "object") throw new Error("格式无效");
+            store = Object.assign(JSON.parse(JSON.stringify(defaultState)), data);
+            saveStore();
+            applyTheme(store.theme);
+            rebuildList(false);
+            closeModal("dataModal");
+            showToast("进度导入成功！");
+          } catch (err) {
+            showToast("导入失败：JSON 文件格式不正确");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      };
+
+      document.getElementById("btnResetAsk").onclick = () => {
+        closeModal("dataModal");
+        askConfirm("清空所有记录", "确定要清空全部刷题进度、错题本和收藏夹吗？此操作不可撤销。", () => {
+          store = Object.assign(JSON.parse(JSON.stringify(defaultState)), { theme: store.theme });
+          saveStore();
+          rebuildList(false);
+          showToast("已清空所有记录");
+        });
+      };
+
+      // 弹窗关闭委托
+      document.addEventListener("click", (e) => {
+        const closeId = e.target.getAttribute && e.target.getAttribute("data-close");
+        if (closeId) closeModal(closeId);
+        if (e.target.classList.contains("modal-backdrop")) {
+          e.target.classList.remove("open");
+        }
+      });
+
+      // 电脑端键盘快捷键（输入框聚焦时不拦截）
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : "";
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+        if (e.key === "ArrowLeft") goStep(-1);
+        else if (e.key === "ArrowRight") goStep(1);
+        else {
+          const q = ui.list[ui.idx];
+          if (!q || q.type !== "choice") return;
+          const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+          const idx = map[e.key.toLowerCase()];
+          if (idx !== undefined) handleChoiceSelect(q, idx);
+        }
+      });
+
+      rebuildList(false);
+    }
+
+    init();
+  </script>
+</body>
+</html>
